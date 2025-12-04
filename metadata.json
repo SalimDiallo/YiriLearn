@@ -1,0 +1,5 @@
+{
+  "name": "SciSim: Interactive Science Lab",
+  "description": "An interactive educational platform featuring visual simulations for Physics and Chemistry, powered by Gemini AI for real-time tutoring.",
+  "requestFramePermissions": []
+}
