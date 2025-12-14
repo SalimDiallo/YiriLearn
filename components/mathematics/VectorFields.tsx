@@ -291,40 +291,42 @@ export const VectorFields: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Vector Fields</h2>
-      <p>A vector field assigns a vector to each point in space, showing direction and magnitude at every location.</p>
+      <h2>Champs Vectoriels</h2>
+      <p>Un champ vectoriel associe un vecteur à chaque point de l'espace, montrant la direction et la magnitude en chaque position.</p>
 
-      <h3>Types of Vector Fields</h3>
+      <h3>Types de Champs Vectoriels</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Radial:</strong> Vectors point outward/inward from origin (source/sink)</li>
-        <li><strong>Circular:</strong> Vectors rotate around origin (rotation field)</li>
-        <li><strong>Saddle:</strong> Outward in one direction, inward in perpendicular direction</li>
-        <li><strong>Vortex:</strong> Circular flow with magnitude inversely proportional to radius</li>
+        <li><strong>Radial :</strong> Les vecteurs pointent vers l'extérieur/intérieur depuis l'origine (source/puits)</li>
+        <li><strong>Circulaire :</strong> Les vecteurs tournent autour de l'origine (champ de rotation)</li>
+        <li><strong>Selle :</strong> Vers l'extérieur dans une direction, vers l'intérieur perpendiculairement</li>
+        <li><strong>Vortex :</strong> Flux circulaire avec magnitude inversement proportionnelle au rayon</li>
       </ul>
 
-      <h3>Key Concepts</h3>
-      <p><strong>Divergence:</strong> Measures how much a field spreads out from a point (sources/sinks)</p>
-      <p><strong>Curl:</strong> Measures rotation or circulation of the field</p>
-      <p><strong>Streamlines:</strong> Curves that are tangent to the vector field at every point</p>
+      <h3>Concepts Clés</h3>
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Divergence :</strong> Mesure combien le champ s'étend depuis un point (sources/puits)</li>
+        <li><strong>Rotationnel :</strong> Mesure la rotation ou circulation du champ</li>
+        <li><strong>Lignes de courant :</strong> Courbes tangentes au champ vectoriel en chaque point</li>
+      </ul>
 
       <h3>Applications</h3>
       <ul className="list-disc pl-5 space-y-1">
-        <li>Fluid dynamics (water flow, air currents)</li>
-        <li>Electromagnetism (electric and magnetic fields)</li>
-        <li>Gravitational fields</li>
-        <li>Heat transfer and diffusion</li>
+        <li>Dynamique des fluides (écoulement d'eau, courants d'air)</li>
+        <li>Électromagnétisme (champs électriques et magnétiques)</li>
+        <li>Champs gravitationnels</li>
+        <li>Transfert de chaleur et diffusion</li>
       </ul>
 
       <div className="my-4 p-4 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-900 rounded">
-        <strong>Note:</strong> Particles follow the flow of the vector field, showing field lines!
+        <strong>Note :</strong> Les particules suivent le flux du champ vectoriel, montrant les lignes de champ !
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Vector Field Visualizer"
-      description="Explore 2D vector fields and visualize flow patterns."
+      title="Visualiseur de Champs Vectoriels"
+      description="Explorez les champs vectoriels 2D et visualisez les motifs de flux."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -337,11 +339,11 @@ export const VectorFields: React.FC = () => {
             <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 border border-indigo-200">
               <div className="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-1">Divergence</div>
               <div className="text-3xl font-bold text-slate-800 font-mono">{getDivergence()}</div>
-              <div className="text-xs text-slate-600 mt-1">∇ · F (sources/sinks)</div>
+              <div className="text-xs text-slate-600 mt-1">∇ · F (sources/puits)</div>
             </div>
 
             <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
-              <div className="text-xs font-semibold text-purple-600 uppercase tracking-wider mb-1">Curl</div>
+              <div className="text-xs font-semibold text-purple-600 uppercase tracking-wider mb-1">Rotationnel</div>
               <div className="text-3xl font-bold text-slate-800 font-mono">{getCurl()}</div>
               <div className="text-xs text-slate-600 mt-1">∇ × F (rotation)</div>
             </div>
@@ -351,26 +353,31 @@ export const VectorFields: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Field Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Champ</label>
               <div className="grid grid-cols-2 gap-2">
-                {(['radial', 'circular', 'saddle', 'vortex', 'custom'] as const).map(type => (
+                {([
+                  { id: 'radial' as const, label: 'Radial' },
+                  { id: 'circular' as const, label: 'Circulaire' },
+                  { id: 'saddle' as const, label: 'Selle' },
+                  { id: 'vortex' as const, label: 'Vortex' },
+                  { id: 'custom' as const, label: 'Personnalisé' }
+                ]).map(type => (
                   <button
-                    key={type}
-                    onClick={() => setFieldType(type)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      fieldType === type
+                    key={type.id}
+                    onClick={() => setFieldType(type.id)}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${fieldType === type.id
                         ? 'bg-indigo-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type.label}
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="text-sm font-medium text-slate-700 mb-1 block">Magnitude: {magnitude.toFixed(1)}</label>
+              <label className="text-sm font-medium text-slate-700 mb-1 block">Magnitude : {magnitude.toFixed(1)}</label>
               <input
                 type="range"
                 min="0.1"
@@ -383,7 +390,7 @@ export const VectorFields: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-sm font-medium text-slate-700 mb-1 block">Vector Density: {vectorDensity}</label>
+              <label className="text-sm font-medium text-slate-700 mb-1 block">Densité des Vecteurs : {vectorDensity}</label>
               <input
                 type="range"
                 min="10"
@@ -397,22 +404,22 @@ export const VectorFields: React.FC = () => {
             {fieldType === 'custom' && (
               <div className="space-y-2">
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">F_x (use x, y, sin, cos):</label>
+                  <label className="text-xs text-slate-600 mb-1 block">F_x (utiliser x, y, sin, cos) :</label>
                   <input
                     type="text"
                     value={customFx}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomFx(e.target.value)}
-                    placeholder="e.g., y"
+                    placeholder="ex: y"
                     className="w-full px-2 py-1 border border-slate-300 rounded text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">F_y (use x, y, sin, cos):</label>
+                  <label className="text-xs text-slate-600 mb-1 block">F_y (utiliser x, y, sin, cos) :</label>
                   <input
                     type="text"
                     value={customFy}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomFy(e.target.value)}
-                    placeholder="e.g., -x"
+                    placeholder="ex: -x"
                     className="w-full px-2 py-1 border border-slate-300 rounded text-sm font-mono"
                   />
                 </div>
@@ -427,7 +434,7 @@ export const VectorFields: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowStreamlines(e.target.checked)}
                   className="w-4 h-4 accent-indigo-600"
                 />
-                <span className="text-sm text-slate-700">Show Streamlines</span>
+                <span className="text-sm text-slate-700">Afficher les Lignes de Courant</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -436,7 +443,7 @@ export const VectorFields: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowParticles(e.target.checked)}
                   className="w-4 h-4 accent-pink-600"
                 />
-                <span className="text-sm text-slate-700">Show Particles ({particleCount})</span>
+                <span className="text-sm text-slate-700">Afficher les Particules ({particleCount})</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -445,13 +452,13 @@ export const VectorFields: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAnimate(e.target.checked)}
                   className="w-4 h-4 accent-purple-600"
                 />
-                <span className="text-sm text-slate-700">Animate Flow</span>
+                <span className="text-sm text-slate-700">Animer le Flux</span>
               </label>
             </div>
 
             {showParticles && (
               <div>
-                <label className="text-xs text-slate-600 mb-1 block">Particle Count: {particleCount}</label>
+                <label className="text-xs text-slate-600 mb-1 block">Nombre de Particules : {particleCount}</label>
                 <input
                   type="range"
                   min="10"
@@ -467,8 +474,8 @@ export const VectorFields: React.FC = () => {
         </div>
 
         <AIChat
-          topic="Vector Fields & Calculus"
-          context="Visualizing vector fields and analyzing their properties."
+          topic="Champs Vectoriels & Calcul"
+          context="Visualisation des champs vectoriels et analyse de leurs propriétés."
           getParams={() => ({
             fieldType,
             magnitude,

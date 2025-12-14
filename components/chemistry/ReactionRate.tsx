@@ -19,12 +19,12 @@ export const ReactionRate: React.FC = () => {
     const [particles, setParticles] = useState<Particle[]>([]);
     const [productCount, setProductCount] = useState(0);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [history, setHistory] = useState<{t: number, product: number}[]>([]);
+    const [history, setHistory] = useState<{ t: number, product: number }[]>([]);
     const [time, setTime] = useState(0);
 
     const reset = () => {
         const initParticles: Particle[] = [];
-        for(let i=0; i<concentration; i++) {
+        for (let i = 0; i < concentration; i++) {
             initParticles.push({
                 id: i,
                 x: Math.random() * 90 + 5,
@@ -37,7 +37,7 @@ export const ReactionRate: React.FC = () => {
         setParticles(initParticles);
         setProductCount(0);
         setTime(0);
-        setHistory([{t: 0, product: 0}]);
+        setHistory([{ t: 0, product: 0 }]);
         setIsPlaying(false);
     };
 
@@ -45,15 +45,15 @@ export const ReactionRate: React.FC = () => {
     useEffect(() => { reset(); }, []);
 
     useEffect(() => {
-        if(!isPlaying) return;
+        if (!isPlaying) return;
 
         const interval = setInterval(() => {
             setTime(t => t + 1);
             setProductCount(prev => {
-                setHistory(h => [...h, {t: time, product: prev}]);
+                setHistory(h => [...h, { t: time, product: prev }]);
                 return prev;
             });
-            
+
             setParticles(prev => {
                 const speedFactor = temp / 200; // Temperature affects speed
                 const activationEnergy = 500; // Threshold for reaction
@@ -64,8 +64,8 @@ export const ReactionRate: React.FC = () => {
                     let nextY = p.y + p.vy * speedFactor;
 
                     // Wall bounce
-                    if(nextX <= 0 || nextX >= 100) p.vx *= -1;
-                    if(nextY <= 0 || nextY >= 100) p.vy *= -1;
+                    if (nextX <= 0 || nextX >= 100) p.vx *= -1;
+                    if (nextY <= 0 || nextY >= 100) p.vy *= -1;
 
                     return {
                         ...p,
@@ -75,29 +75,29 @@ export const ReactionRate: React.FC = () => {
                 });
 
                 // Check collisions
-                for(let i=0; i<newParticles.length; i++) {
-                    for(let j=i+1; j<newParticles.length; j++) {
+                for (let i = 0; i < newParticles.length; i++) {
+                    for (let j = i + 1; j < newParticles.length; j++) {
                         const p1 = newParticles[i];
                         const p2 = newParticles[j];
-                        
+
                         // Distance Check (simple collision)
                         const dx = p1.x - p2.x;
                         const dy = p1.y - p2.y;
-                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        const dist = Math.sqrt(dx * dx + dy * dy);
 
-                        if(dist < 5) {
+                        if (dist < 5) {
                             // Reaction Logic: A + B -> Product
-                            if(
-                                (p1.type === 'A' && p2.type === 'B') || 
+                            if (
+                                (p1.type === 'A' && p2.type === 'B') ||
                                 (p1.type === 'B' && p2.type === 'A')
                             ) {
                                 // Probability of reaction increases with Temp
-                                if(temp > Math.random() * activationEnergy + 100) {
+                                if (temp > Math.random() * activationEnergy + 100) {
                                     newParticles[i].type = 'Product';
                                     newParticles[j].type = 'Product';
                                 }
                             }
-                            
+
                             // Elastic bounce
                             const tempVx = newParticles[i].vx;
                             newParticles[i].vx = newParticles[j].vx;
@@ -108,7 +108,7 @@ export const ReactionRate: React.FC = () => {
                         }
                     }
                 }
-                
+
                 // Count products
                 setProductCount(newParticles.filter(p => p.type === 'Product').length);
                 return newParticles;
@@ -122,32 +122,40 @@ export const ReactionRate: React.FC = () => {
 
     const TheoryContent = (
         <div>
-            <h2>Reaction Kinetics & Collision Theory</h2>
-            <p>For a chemical reaction to occur, reactant particles must collide with:</p>
+            <h2>Cinétique des Réactions & Théorie des Collisions</h2>
+            <p>Pour qu'une réaction chimique se produise, les particules réactives doivent entrer en collision avec :</p>
             <ul className="list-disc pl-5 space-y-2">
-                <li><strong>Correct Orientation:</strong> The atoms must face the right way to bond.</li>
-                <li><strong>Sufficient Energy:</strong> The collision energy must exceed the <em>Activation Energy (Ea)</em>.</li>
+                <li><strong>Orientation correcte :</strong> Les atomes doivent être orientés de manière à pouvoir former des liaisons.</li>
+                <li><strong>Énergie suffisante :</strong> L'énergie de collision doit dépasser l'<em>Énergie d'Activation (Ea)</em>.</li>
             </ul>
 
-            <h3>Factors Affecting Rate</h3>
+            <h3>Facteurs Affectant la Vitesse</h3>
             <ul className="list-disc pl-5 mt-2 space-y-2">
-                <li><strong>Temperature:</strong> Higher temperature increases particle speed and kinetic energy, leading to more frequent and energetic collisions.</li>
-                <li><strong>Concentration:</strong> More particles in a given volume increases the frequency of collisions.</li>
+                <li><strong>Température :</strong> Une température plus élevée augmente la vitesse des particules et leur énergie cinétique, conduisant à des collisions plus fréquentes et énergétiques.</li>
+                <li><strong>Concentration :</strong> Plus de particules dans un volume donné augmente la fréquence des collisions.</li>
+                <li><strong>Catalyseur :</strong> Abaisse l'énergie d'activation sans être consommé.</li>
+                <li><strong>Surface de contact :</strong> Une surface plus grande favorise les collisions.</li>
             </ul>
+
+            <h3>Loi d'Arrhenius</h3>
+            <div className="bg-slate-100 p-4 rounded-lg my-4 font-mono text-center">
+                k = A × e^(-Ea/RT)
+            </div>
+            <p className="text-sm text-slate-500">La constante de vitesse k augmente exponentiellement avec la température.</p>
         </div>
     );
 
     return (
         <SimulationLayout
-            title="Reaction Rates"
-            description="Observe how temperature affects the rate of chemical reactions via collision theory."
+            title="Vitesse de Réaction"
+            description="Observez comment la température affecte la vitesse des réactions chimiques via la théorie des collisions."
             theoryContent={TheoryContent}
         >
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-4 h-full">
                 <div className="lg:col-span-2 space-y-4">
                     <div className="bg-slate-900 rounded-xl relative h-[350px] overflow-hidden border-4 border-slate-700">
                         {particles.map((p, i) => (
-                            <div 
+                            <div
                                 key={i}
                                 className={`absolute w-3 h-3 rounded-full shadow-sm transition-transform duration-75`}
                                 style={{
@@ -160,19 +168,19 @@ export const ReactionRate: React.FC = () => {
                             />
                         ))}
                         <div className="absolute top-2 right-2 bg-slate-800/80 text-white text-xs p-2 rounded">
-                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-blue-500"></div> Reactant A</div>
-                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-red-500"></div> Reactant B</div>
-                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></div> Product</div>
+                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-blue-500"></div> Réactif A</div>
+                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-red-500"></div> Réactif B</div>
+                            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></div> Produit</div>
                         </div>
                     </div>
-                    
+
                     <div className="h-[200px] bg-white rounded-xl border border-slate-200 p-2">
                         <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={history}>
                                 <defs>
                                     <linearGradient id="colorProd" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#22c55e" stopOpacity={0.8}/>
-                                        <stop offset="95%" stopColor="#22c55e" stopOpacity={0}/>
+                                        <stop offset="5%" stopColor="#22c55e" stopOpacity={0.8} />
+                                        <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
                                     </linearGradient>
                                 </defs>
                                 <XAxis dataKey="t" hide />
@@ -186,32 +194,32 @@ export const ReactionRate: React.FC = () => {
                 </div>
 
                 <div className="lg:col-span-1">
-                    <ControlPanel 
-                        title="Reaction Conditions" 
-                        isPlaying={isPlaying} 
+                    <ControlPanel
+                        title="Conditions de réaction"
+                        isPlaying={isPlaying}
                         setIsPlaying={setIsPlaying}
                         onReset={reset}
                     >
                         <div className="p-4 bg-orange-50 rounded-lg border border-orange-100 mb-4">
-                            <span className="text-sm text-orange-800 font-bold">Progress: {((productCount/particles.length)*100).toFixed(0)}%</span>
+                            <span className="text-sm text-orange-800 font-bold">Progression : {((productCount / particles.length) * 100).toFixed(0)}%</span>
                             <div className="w-full bg-orange-200 h-2 rounded-full mt-2">
-                                <div className="bg-orange-500 h-2 rounded-full transition-all duration-300" style={{width: `${(productCount/particles.length)*100}%`}}></div>
+                                <div className="bg-orange-500 h-2 rounded-full transition-all duration-300" style={{ width: `${(productCount / particles.length) * 100}%` }}></div>
                             </div>
                         </div>
 
-                        <Slider label="Temperature" value={temp} min={100} max={600} unit="K" onChange={setTemp} />
-                        <p className="text-xs text-slate-500 mt-1 mb-4">Higher temp = faster particles = more reactions.</p>
-                        
+                        <Slider label="Température" value={temp} min={100} max={600} unit="K" onChange={setTemp} />
+                        <p className="text-xs text-slate-500 mt-1 mb-4">Temp. élevée = particules rapides = + de réactions.</p>
+
                         <div className="opacity-50 pointer-events-none grayscale">
-                             {/* Placeholder to show potential future complexity */}
-                             <Slider label="Concentration (Reset to change)" value={concentration} min={10} max={50} unit="" onChange={() => {}} />
+                            {/* Placeholder to show potential future complexity */}
+                            <Slider label="Concentration (Réinitialiser pour modifier)" value={concentration} min={10} max={50} unit="" onChange={() => { }} />
                         </div>
                     </ControlPanel>
                 </div>
-                
-                <AIChat 
-                    topic="Collision Theory" 
-                    context="Particles reacting when colliding with sufficient energy."
+
+                <AIChat
+                    topic="Théorie des collisions"
+                    context="Particules réagissant lors de collisions avec suffisamment d'énergie."
                     getParams={() => ({ temperature: temp, reactantCount: particles.length - productCount, productCount })}
                 />
             </div>

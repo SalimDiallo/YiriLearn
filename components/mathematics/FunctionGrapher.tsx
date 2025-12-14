@@ -13,11 +13,11 @@ export const FunctionGrapher: React.FC = () => {
   const [xMax, setXMax] = useState(10);
   const [showDerivative, setShowDerivative] = useState(false);
   const [showIntegral, setShowIntegral] = useState(false);
-  const [graphData, setGraphData] = useState<{x: number, y: number, dy?: number, integral?: number}[]>([]);
+  const [graphData, setGraphData] = useState<{ x: number, y: number, dy?: number, integral?: number }[]>([]);
 
   const evaluateFunction = (x: number): number => {
     try {
-      switch(functionType) {
+      switch (functionType) {
         case 'polynomial':
           return a * x * x + b * x + c;
         case 'trigonometric':
@@ -71,7 +71,7 @@ export const FunctionGrapher: React.FC = () => {
   }, [functionType, a, b, c, customFunction, xMin, xMax, showDerivative, showIntegral]);
 
   const getFunctionEquation = () => {
-    switch(functionType) {
+    switch (functionType) {
       case 'polynomial':
         return `f(x) = ${a}x² + ${b}x + ${c}`;
       case 'trigonometric':
@@ -85,31 +85,33 @@ export const FunctionGrapher: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Function Analysis</h2>
-      <p>Visualize and analyze mathematical functions, their derivatives, and integrals.</p>
+      <h2>Analyse des Fonctions</h2>
+      <p>Explorez différents types de fonctions mathématiques et leurs propriétés.</p>
 
-      <h3>Function Types</h3>
-      <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Polynomial:</strong> f(x) = ax² + bx + c - Parabolic curves</li>
-        <li><strong>Trigonometric:</strong> f(x) = a·sin(bx + c) - Periodic waves</li>
-        <li><strong>Exponential:</strong> f(x) = a·e^(bx) + c - Growth/decay curves</li>
-        <li><strong>Custom:</strong> Define your own function using x, sin, cos, exp, etc.</li>
+      <h3>Types de Fonctions</h3>
+      <ul className="list-disc pl-5 space-y-1 mt-2">
+        <li><strong>Polynomiale :</strong> <code>f(x) = ax² + bx + c</code> - Paraboles avec sommet, racines et axe de symétrie.</li>
+        <li><strong>Trigonométrique :</strong> <code>f(x) = a·sin(bx + c)</code> - Fonctions périodiques avec amplitude, période et déphasage.</li>
+        <li><strong>Exponentielle :</strong> <code>f(x) = a·eᵇˣ + c</code> - Croissance/décroissance rapide.</li>
+        <li><strong>Personnalisée :</strong> Saisissez votre propre fonction à explorer.</li>
       </ul>
 
-      <h3>Calculus Operations</h3>
-      <p><strong>Derivative f'(x):</strong> The rate of change of the function at each point. Geometrically, it represents the slope of the tangent line.</p>
-      <p><strong>Integral ∫f(x)dx:</strong> The accumulated area under the curve from the start of the domain.</p>
+      <h3>Opérations de Calcul</h3>
+      <ul className="list-disc pl-5 space-y-2 mt-2">
+        <li><strong>Dérivée (f'(x)) :</strong> Représente le taux de variation instantané. Graphiquement, c'est la pente de la tangente en chaque point.</li>
+        <li><strong>Intégrale (∫f(x)dx) :</strong> Représente l'aire sous la courbe. Important pour le calcul de l'accumulation et du travail.</li>
+      </ul>
 
       <div className="my-4 p-4 bg-blue-50 border-l-4 border-blue-500 text-blue-900 rounded">
-        <strong>Tip:</strong> Toggle the derivative and integral to see how they relate to the original function!
+        <strong>Astuce :</strong> Modifiez les paramètres a, b et c pour voir comment ils transforment le graphique en temps réel.
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Function Grapher"
-      description="Explore mathematical functions and their derivatives and integrals."
+      title="Grapheur de Fonctions"
+      description="Visualisez des fonctions mathématiques, leurs dérivées et intégrales."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -139,10 +141,10 @@ export const FunctionGrapher: React.FC = () => {
                 <ReferenceLine y={0} stroke="#94a3b8" strokeWidth={1} />
                 <Line type="monotone" dataKey="y" stroke="#3b82f6" strokeWidth={2} dot={false} name="f(x)" />
                 {showDerivative && (
-                  <Line type="monotone" dataKey="dy" stroke="#ef4444" strokeWidth={2} dot={false} strokeDasharray="5 5" name="f'(x)" />
+                  <Line type="monotone" dataKey="dy" stroke="#ef4444" strokeWidth={2} dot={false} strokeDasharray="5 5" name="f'(x) (Dérivée)" />
                 )}
                 {showIntegral && (
-                  <Line type="monotone" dataKey="integral" stroke="#10b981" strokeWidth={2} dot={false} strokeDasharray="3 3" name="∫f(x)dx" />
+                  <Line type="monotone" dataKey="integral" stroke="#10b981" strokeWidth={2} dot={false} strokeDasharray="3 3" name="∫f(x)dx (Intégrale)" />
                 )}
               </LineChart>
             </ResponsiveContainer>
@@ -152,19 +154,23 @@ export const FunctionGrapher: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Function Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Fonction</label>
               <div className="grid grid-cols-2 gap-2">
-                {(['polynomial', 'trigonometric', 'exponential', 'custom'] as const).map(type => (
+                {[
+                  { id: 'polynomial' as const, label: 'Polynomiale' },
+                  { id: 'trigonometric' as const, label: 'Trigonométrique' },
+                  { id: 'exponential' as const, label: 'Exponentielle' },
+                  { id: 'custom' as const, label: 'Personnalisée' }
+                ].map(type => (
                   <button
-                    key={type}
-                    onClick={() => setFunctionType(type)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      functionType === type
+                    key={type.id}
+                    onClick={() => setFunctionType(type.id)}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${functionType === type.id
                         ? 'bg-blue-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type.label}
                   </button>
                 ))}
               </div>
@@ -173,7 +179,7 @@ export const FunctionGrapher: React.FC = () => {
             {functionType !== 'custom' ? (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Parameter a: {a}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Paramètre a: {a}</label>
                   <input
                     type="range"
                     min="-5"
@@ -185,7 +191,7 @@ export const FunctionGrapher: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Parameter b: {b}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Paramètre b: {b}</label>
                   <input
                     type="range"
                     min="-5"
@@ -197,7 +203,7 @@ export const FunctionGrapher: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Parameter c: {c}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Paramètre c: {c}</label>
                   <input
                     type="range"
                     min="-5"
@@ -211,15 +217,15 @@ export const FunctionGrapher: React.FC = () => {
               </>
             ) : (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Custom Function</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Fonction Personnalisée</label>
                 <input
                   type="text"
                   value={customFunction}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomFunction(e.target.value)}
-                  placeholder="e.g., x^2, sin(x), exp(x)"
+                  placeholder="Ex: x^2, sin(x), exp(x)"
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
-                <p className="text-xs text-slate-500 mt-1">Use: x, sin, cos, tan, exp, log, sqrt, abs, ^</p>
+                <p className="text-xs text-slate-500 mt-1">Utilisez : x, sin, cos, tan, exp, log, sqrt, abs, ^</p>
               </div>
             )}
 

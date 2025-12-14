@@ -15,8 +15,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ subject }) => {
           {React.createElement(subject.icon, { size: 24 })}
         </div>
         <div>
-           <h2 className="text-white font-bold text-lg tracking-tight capitalize">{subject.name}</h2>
-           <p className="text-xs text-slate-500 font-medium">Module Library</p>
+          <h2 className="text-white font-bold text-lg tracking-tight capitalize">{subject.name}</h2>
+          <p className="text-xs text-slate-500 font-medium">Bibliothèque de modules</p>
         </div>
       </div>
 
@@ -27,8 +27,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ subject }) => {
             to={`/subject/${subject.id}/${sim.id}`}
             className={({ isActive }) => `
               flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-              ${isActive 
-                ? `bg-gradient-to-r from-${subject.color}-600 to-${subject.color}-700 text-white shadow-lg` 
+              ${isActive
+                ? `bg-gradient-to-r from-${subject.color}-600 to-${subject.color}-700 text-white shadow-lg`
                 : 'hover:bg-slate-800 text-slate-400 hover:text-white'}
             `}
           >
@@ -43,12 +43,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ subject }) => {
       </nav>
 
       <div className="p-4 border-t border-slate-800">
-        <NavLink 
-          to="/" 
+        <NavLink
+          to="/"
           className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors text-sm font-medium"
         >
           <ChevronLeft size={16} />
-          Back to Subjects
+          Retour aux matières
         </NavLink>
       </div>
     </aside>

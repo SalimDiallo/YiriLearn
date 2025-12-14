@@ -131,34 +131,34 @@ export const NumberTheory: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Number Theory</h2>
-      <p>The branch of mathematics devoted to studying integers and their properties.</p>
+      <h2>Théorie des Nombres</h2>
+      <p>La branche des mathématiques consacrée à l'étude des entiers et de leurs propriétés.</p>
 
-      <h3>Key Concepts</h3>
+      <h3>Concepts Clés</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Prime Numbers:</strong> Natural numbers greater than 1 with no divisors except 1 and itself</li>
-        <li><strong>Fibonacci Sequence:</strong> F(n) = F(n-1) + F(n-2), starting with 0, 1</li>
-        <li><strong>Divisors:</strong> Numbers that divide evenly into another number</li>
-        <li><strong>GCD (Greatest Common Divisor):</strong> Largest number that divides two integers</li>
+        <li><strong>Nombres Premiers :</strong> Entiers naturels supérieurs à 1 n'ayant pas de diviseurs autres que 1 et eux-mêmes</li>
+        <li><strong>Suite de Fibonacci :</strong> F(n) = F(n-1) + F(n-2), commençant par 0, 1</li>
+        <li><strong>Diviseurs :</strong> Nombres qui divisent un autre nombre sans reste</li>
+        <li><strong>PGCD (Plus Grand Commun Diviseur) :</strong> Le plus grand nombre qui divise deux entiers</li>
       </ul>
 
-      <h3>Important Theorems</h3>
+      <h3>Théorèmes Importants</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Fundamental Theorem of Arithmetic:</strong> Every integer greater than 1 can be uniquely factorized into primes</li>
-        <li><strong>Euclidean Algorithm:</strong> Efficient method to find GCD using repeated division</li>
-        <li><strong>Prime Number Theorem:</strong> Primes become less frequent as numbers get larger</li>
+        <li><strong>Théorème Fondamental de l'Arithmétique :</strong> Tout entier supérieur à 1 peut être factorisé de façon unique en nombres premiers</li>
+        <li><strong>Algorithme d'Euclide :</strong> Méthode efficace pour trouver le PGCD par divisions successives</li>
+        <li><strong>Théorème des Nombres Premiers :</strong> Les nombres premiers deviennent moins fréquents à mesure que les nombres augmentent</li>
       </ul>
 
       <div className="my-4 p-4 bg-blue-50 border-l-4 border-blue-500 text-blue-900 rounded">
-        <strong>Fun Fact:</strong> There are infinitely many prime numbers (proven by Euclid ~300 BC)!
+        <strong>Fait Amusant :</strong> Il existe une infinité de nombres premiers (prouvé par Euclide vers 300 av. J.-C.) !
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Number Theory Explorer"
-      description="Discover fascinating patterns and properties of integers."
+      title="Explorateur de Théorie des Nombres"
+      description="Découvrez les motifs et propriétés fascinantes des entiers."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -168,40 +168,39 @@ export const NumberTheory: React.FC = () => {
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-blue-600 uppercase mb-1">Found</div>
+                    <div className="text-xs font-semibold text-blue-600 uppercase mb-1">Trouvés</div>
                     <div className="text-3xl font-bold text-slate-800">{primes.length}</div>
-                    <div className="text-xs text-slate-600">prime numbers</div>
+                    <div className="text-xs text-slate-600">nombres premiers</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-indigo-600 uppercase mb-1">Largest</div>
+                    <div className="text-xs font-semibold text-indigo-600 uppercase mb-1">Plus Grand</div>
                     <div className="text-3xl font-bold text-slate-800">{primes[primes.length - 1] || 0}</div>
-                    <div className="text-xs text-slate-600">in range</div>
+                    <div className="text-xs text-slate-600">dans la plage</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-purple-600 uppercase mb-1">Density</div>
+                    <div className="text-xs font-semibold text-purple-600 uppercase mb-1">Densité</div>
                     <div className="text-3xl font-bold text-slate-800">
                       {((primes.length / numberInput) * 100).toFixed(1)}%
                     </div>
-                    <div className="text-xs text-slate-600">of numbers</div>
+                    <div className="text-xs text-slate-600">des nombres</div>
                   </div>
                 </div>
               </div>
 
               {showVisualization && (
                 <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                  <h3 className="font-bold text-slate-800 mb-4">Prime Number Visualization</h3>
+                  <h3 className="font-bold text-slate-800 mb-4">Visualisation des Nombres Premiers</h3>
                   <div className="grid grid-cols-10 gap-1">
                     {Array.from({ length: Math.min(numberInput, 100) }, (_, i) => i + 1).map(num => {
                       const prime = isPrime(num);
                       return (
                         <div
                           key={num}
-                          className={`aspect-square flex items-center justify-center text-xs font-mono rounded transition-all ${
-                            prime
+                          className={`aspect-square flex items-center justify-center text-xs font-mono rounded transition-all ${prime
                               ? 'bg-blue-500 text-white font-bold shadow-md'
                               : 'bg-slate-100 text-slate-400'
-                          }`}
-                          title={`${num}${prime ? ' (prime)' : ''}`}
+                            }`}
+                          title={`${num}${prime ? ' (premier)' : ''}`}
                         >
                           {num}
                         </div>
@@ -210,14 +209,14 @@ export const NumberTheory: React.FC = () => {
                   </div>
                   {numberInput > 100 && (
                     <p className="text-xs text-slate-500 mt-2 text-center">
-                      Showing first 100 numbers. {primes.length} primes found up to {numberInput}.
+                      Affichage des 100 premiers nombres. {primes.length} premiers trouvés jusqu'à {numberInput}.
                     </p>
                   )}
                 </div>
               )}
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 className="font-bold text-slate-800 mb-3">Prime List</h3>
+                <h3 className="font-bold text-slate-800 mb-3">Liste des Nombres Premiers</h3>
                 <div className="max-h-48 overflow-y-auto">
                   <div className="flex flex-wrap gap-2">
                     {primes.map((prime, idx) => (
@@ -243,17 +242,17 @@ export const NumberTheory: React.FC = () => {
               <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-6 border border-yellow-200">
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-yellow-600 uppercase mb-1">Terms</div>
+                    <div className="text-xs font-semibold text-yellow-600 uppercase mb-1">Termes</div>
                     <div className="text-3xl font-bold text-slate-800">{fibonacci.length}</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-orange-600 uppercase mb-1">Largest</div>
+                    <div className="text-xs font-semibold text-orange-600 uppercase mb-1">Plus Grand</div>
                     <div className="text-2xl font-bold text-slate-800 font-mono">
                       {fibonacci[fibonacci.length - 1]?.toLocaleString() || 0}
                     </div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-red-600 uppercase mb-1">Golden Ratio</div>
+                    <div className="text-xs font-semibold text-red-600 uppercase mb-1">Nombre d'Or</div>
                     <div className="text-3xl font-bold text-slate-800">
                       {fibonacci.length > 2
                         ? (fibonacci[fibonacci.length - 1] / fibonacci[fibonacci.length - 2]).toFixed(4)
@@ -264,7 +263,7 @@ export const NumberTheory: React.FC = () => {
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 className="font-bold text-slate-800 mb-3">Fibonacci Sequence</h3>
+                <h3 className="font-bold text-slate-800 mb-3">Suite de Fibonacci</h3>
                 <div className="max-h-64 overflow-y-auto">
                   <div className="space-y-2">
                     {fibonacci.map((fib, idx) => (
@@ -292,21 +291,21 @@ export const NumberTheory: React.FC = () => {
               <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
                 <div className="grid grid-cols-4 gap-4">
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-green-600 uppercase mb-1">Number</div>
+                    <div className="text-xs font-semibold text-green-600 uppercase mb-1">Nombre</div>
                     <div className="text-3xl font-bold text-slate-800">{numberInput}</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-emerald-600 uppercase mb-1">Divisors</div>
+                    <div className="text-xs font-semibold text-emerald-600 uppercase mb-1">Diviseurs</div>
                     <div className="text-3xl font-bold text-slate-800">{divisors.length}</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-teal-600 uppercase mb-1">Prime?</div>
+                    <div className="text-xs font-semibold text-teal-600 uppercase mb-1">Premier ?</div>
                     <div className="text-2xl font-bold text-slate-800">
-                      {isPrime(numberInput) ? 'Yes' : 'No'}
+                      {isPrime(numberInput) ? 'Oui' : 'Non'}
                     </div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-cyan-600 uppercase mb-1">Sum</div>
+                    <div className="text-xs font-semibold text-cyan-600 uppercase mb-1">Somme</div>
                     <div className="text-2xl font-bold text-slate-800">
                       {divisors.reduce((sum, d) => sum + d.divisor, 0)}
                     </div>
@@ -315,7 +314,7 @@ export const NumberTheory: React.FC = () => {
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 className="font-bold text-slate-800 mb-3">Prime Factorization</h3>
+                <h3 className="font-bold text-slate-800 mb-3">Factorisation en Nombres Premiers</h3>
                 <div className="flex flex-wrap gap-2 items-center text-lg font-mono">
                   <span className="text-slate-600">{numberInput} =</span>
                   {Array.from(primeFactorization(numberInput).entries()).map(([prime, power], idx, arr) => (
@@ -331,16 +330,15 @@ export const NumberTheory: React.FC = () => {
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 className="font-bold text-slate-800 mb-3">All Divisors</h3>
+                <h3 className="font-bold text-slate-800 mb-3">Tous les Diviseurs</h3>
                 <div className="grid grid-cols-5 gap-2">
                   {divisors.map(({ divisor, isPrime: divIsPrime }) => (
                     <div
                       key={divisor}
-                      className={`px-3 py-2 rounded-lg text-center font-mono font-semibold text-sm ${
-                        divIsPrime
+                      className={`px-3 py-2 rounded-lg text-center font-mono font-semibold text-sm ${divIsPrime
                           ? 'bg-green-500 text-white shadow-md'
                           : 'bg-slate-100 text-slate-700'
-                      }`}
+                        }`}
                     >
                       {divisor}
                     </div>
@@ -355,7 +353,7 @@ export const NumberTheory: React.FC = () => {
               <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-purple-600 uppercase mb-1">First</div>
+                    <div className="text-xs font-semibold text-purple-600 uppercase mb-1">Premier</div>
                     <div className="text-3xl font-bold text-slate-800">{numberInput}</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
@@ -363,47 +361,46 @@ export const NumberTheory: React.FC = () => {
                     <div className="text-3xl font-bold text-slate-800">{secondNumber}</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur rounded-lg p-4">
-                    <div className="text-xs font-semibold text-red-600 uppercase mb-1">GCD</div>
+                    <div className="text-xs font-semibold text-red-600 uppercase mb-1">PGCD</div>
                     <div className="text-4xl font-bold text-slate-800">{gcdResult.gcd}</div>
                   </div>
                 </div>
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h3 className="font-bold text-slate-800 mb-4">Euclidean Algorithm Steps</h3>
+                <h3 className="font-bold text-slate-800 mb-4">Étapes de l'Algorithme d'Euclide</h3>
                 <div className="space-y-2 font-mono text-sm">
                   {gcdResult.steps.map((step, idx) => (
                     <div
                       key={idx}
-                      className={`p-3 rounded-lg ${
-                        idx === 0
+                      className={`p-3 rounded-lg ${idx === 0
                           ? 'bg-purple-50 border border-purple-200 font-bold'
                           : idx === gcdResult.steps.length - 1
-                          ? 'bg-green-50 border border-green-200 font-bold text-green-700'
-                          : 'bg-slate-50'
-                      }`}
+                            ? 'bg-green-50 border border-green-200 font-bold text-green-700'
+                            : 'bg-slate-50'
+                        }`}
                     >
-                      {step}
+                      {step.replace('Start:', 'Début :').replace('GCD =', 'PGCD =')}
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-6 border border-blue-200">
-                <h3 className="font-bold text-slate-800 mb-3">Additional Info</h3>
+                <h3 className="font-bold text-slate-800 mb-3">Informations Supplémentaires</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-600">LCM (Least Common Multiple):</span>
+                    <span className="text-slate-600">PPCM (Plus Petit Commun Multiple) :</span>
                     <span className="font-bold text-slate-800">
                       {((numberInput * secondNumber) / gcdResult.gcd).toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Are coprime?</span>
-                    <span className="font-bold text-slate-800">{gcdResult.gcd === 1 ? 'Yes' : 'No'}</span>
+                    <span className="text-slate-600">Sont copremiers ?</span>
+                    <span className="font-bold text-slate-800">{gcdResult.gcd === 1 ? 'Oui' : 'Non'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Steps taken:</span>
+                    <span className="text-slate-600">Étapes effectuées :</span>
                     <span className="font-bold text-slate-800">{gcdResult.steps.length - 2}</span>
                   </div>
                 </div>
@@ -415,19 +412,23 @@ export const NumberTheory: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Explorer Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type d'Exploration</label>
               <div className="grid grid-cols-2 gap-2">
-                {(['primes', 'fibonacci', 'divisors', 'gcd'] as const).map(type => (
+                {([
+                  { id: 'primes' as const, label: 'Premiers' },
+                  { id: 'fibonacci' as const, label: 'Fibonacci' },
+                  { id: 'divisors' as const, label: 'Diviseurs' },
+                  { id: 'gcd' as const, label: 'PGCD' }
+                ]).map(type => (
                   <button
-                    key={type}
-                    onClick={() => setExplorerType(type)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      explorerType === type
+                    key={type.id}
+                    onClick={() => setExplorerType(type.id)}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${explorerType === type.id
                         ? 'bg-indigo-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type.label}
                   </button>
                 ))}
               </div>
@@ -435,7 +436,7 @@ export const NumberTheory: React.FC = () => {
 
             <div>
               <label className="text-sm font-medium text-slate-700 mb-1 block">
-                {explorerType === 'gcd' ? 'First Number' : explorerType === 'primes' ? 'Find primes up to' : 'Number'}: {numberInput}
+                {explorerType === 'gcd' ? 'Premier Nombre' : explorerType === 'primes' ? 'Trouver les premiers jusqu\'à' : 'Nombre'} : {numberInput}
               </label>
               <input
                 type="range"
@@ -450,7 +451,7 @@ export const NumberTheory: React.FC = () => {
 
             {explorerType === 'gcd' && (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Second Number: {secondNumber}</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Second Nombre : {secondNumber}</label>
                 <input
                   type="range"
                   min="1"
@@ -471,7 +472,7 @@ export const NumberTheory: React.FC = () => {
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowVisualization(e.target.checked)}
                     className="w-4 h-4 accent-blue-600"
                   />
-                  <span className="text-sm text-slate-700">Show Grid Visualization</span>
+                  <span className="text-sm text-slate-700">Afficher la Visualisation en Grille</span>
                 </label>
               </div>
             )}
@@ -479,19 +480,19 @@ export const NumberTheory: React.FC = () => {
         </div>
 
         <AIChat
-          topic="Number Theory"
-          context="Exploring properties of integers including primes, Fibonacci, divisors, and GCD."
+          topic="Théorie des Nombres"
+          context="Exploration des propriétés des entiers : nombres premiers, Fibonacci, diviseurs et PGCD."
           getParams={() => ({
             explorerType,
             number: numberInput,
             result:
               explorerType === 'primes'
-                ? `${primes.length} primes found`
+                ? `${primes.length} premiers trouvés`
                 : explorerType === 'fibonacci'
-                ? `${fibonacci.length} terms`
-                : explorerType === 'divisors'
-                ? `${divisors.length} divisors`
-                : `GCD = ${gcdResult.gcd}`
+                  ? `${fibonacci.length} termes`
+                  : explorerType === 'divisors'
+                    ? `${divisors.length} diviseurs`
+                    : `PGCD = ${gcdResult.gcd}`
           })}
         />
       </div>

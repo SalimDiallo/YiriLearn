@@ -15,7 +15,7 @@ export const GeometryExplorer: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const calculateProperties = () => {
-    switch(shapeType) {
+    switch (shapeType) {
       case 'circle':
         return {
           area: Math.PI * radius * radius,
@@ -33,7 +33,7 @@ export const GeometryExplorer: React.FC = () => {
       case 'triangle':
         const base = width;
         const h = height;
-        const side1 = Math.sqrt((base/2) * (base/2) + h * h);
+        const side1 = Math.sqrt((base / 2) * (base / 2) + h * h);
         return {
           area: 0.5 * base * h,
           perimeter: base + 2 * side1,
@@ -106,7 +106,7 @@ export const GeometryExplorer: React.FC = () => {
     ctx.strokeStyle = '#3b82f6';
     ctx.lineWidth = 3;
 
-    switch(shapeType) {
+    switch (shapeType) {
       case 'circle':
         ctx.beginPath();
         ctx.arc(0, 0, radius, 0, Math.PI * 2);
@@ -207,28 +207,35 @@ export const GeometryExplorer: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Geometry Explorer</h2>
-      <p>Discover the properties of 2D shapes including area and perimeter calculations.</p>
+      <h2>Explorateur de Géométrie</h2>
+      <p>Découvrez les propriétés géométriques fondamentales des formes 2D.</p>
 
-      <h3>Shape Formulas</h3>
-      <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Circle:</strong> Area = πr², Circumference = 2πr</li>
-        <li><strong>Rectangle:</strong> Area = w × h, Perimeter = 2(w + h)</li>
-        <li><strong>Triangle:</strong> Area = ½bh, Perimeter = sum of all sides</li>
-        <li><strong>Regular Polygon:</strong> Area = ½ × n × s × a (n=sides, s=side length, a=apothem)</li>
+      <h3>Formules des Formes</h3>
+      <ul className="list-disc pl-5 space-y-2 mt-2">
+        <li><strong>Cercle :</strong> Aire = πr², Périmètre = 2πr</li>
+        <li><strong>Rectangle :</strong> Aire = l×L, Périmètre = 2(l+L)</li>
+        <li><strong>Triangle :</strong> Aire = ½ × base × hauteur, Périmètre = somme des côtés</li>
+        <li><strong>Polygone régulier :</strong> Aire = ½ × périmètre × apothème</li>
       </ul>
 
-      <h3>Key Concepts</h3>
-      <p><strong>Area:</strong> The amount of 2D space inside the shape's boundary, measured in square units.</p>
-      <p><strong>Perimeter:</strong> The total distance around the shape's boundary, measured in linear units.</p>
-      <p><strong>Apothem:</strong> For regular polygons, the distance from the center to the midpoint of a side.</p>
+      <h3>Concepts Clés</h3>
+      <ul className="list-disc pl-5 space-y-2 mt-2">
+        <li><strong>Aire :</strong> Mesure de la surface intérieure d'une forme (en unités²).</li>
+        <li><strong>Périmètre :</strong> Longueur totale du contour d'une forme.</li>
+        <li><strong>Apothème :</strong> Distance du centre d'un polygone régulier au milieu d'un côté.</li>
+        <li><strong>Symétrie :</strong> Propriété de formes régulières ayant plusieurs axes de symétrie.</li>
+      </ul>
+
+      <div className="my-4 p-4 bg-purple-50 border-l-4 border-purple-500 text-purple-900 rounded">
+        <strong>Astuce :</strong> Modifiez les dimensions et observez comment l'aire et le périmètre changent en temps réel.
+      </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Geometry Explorer"
-      description="Visualize and calculate properties of geometric shapes."
+      title="Explorateur de Géométrie"
+      description="Calculez les aires et périmètres de différentes formes géométriques."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -240,12 +247,12 @@ export const GeometryExplorer: React.FC = () => {
           <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-200">
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/80 backdrop-blur rounded-lg p-4 shadow-sm">
-                <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">Area</div>
+                <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">Aire</div>
                 <div className="text-3xl font-bold text-slate-800 mb-1">{props.area.toFixed(2)}</div>
                 {showFormulas && <div className="text-xs text-slate-600 font-mono">{props.formula}</div>}
               </div>
               <div className="bg-white/80 backdrop-blur rounded-lg p-4 shadow-sm">
-                <div className="text-xs font-semibold text-purple-600 uppercase tracking-wider mb-1">Perimeter</div>
+                <div className="text-xs font-semibold text-purple-600 uppercase tracking-wider mb-1">Périmètre</div>
                 <div className="text-3xl font-bold text-slate-800 mb-1">{props.perimeter.toFixed(2)}</div>
                 {showFormulas && <div className="text-xs text-slate-600 font-mono">{props.perimeterFormula}</div>}
               </div>
@@ -256,19 +263,18 @@ export const GeometryExplorer: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Shape Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Forme</label>
               <div className="grid grid-cols-2 gap-2">
                 {(['circle', 'rectangle', 'triangle', 'polygon'] as const).map(type => (
                   <button
                     key={type}
                     onClick={() => setShapeType(type)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      shapeType === type
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${shapeType === type
                         ? 'bg-blue-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type === 'circle' ? 'Cercle' : type === 'rectangle' ? 'Rectangle' : type === 'triangle' ? 'Triangle' : 'Polygone'}
                   </button>
                 ))}
               </div>
@@ -276,7 +282,7 @@ export const GeometryExplorer: React.FC = () => {
 
             {shapeType === 'circle' && (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Radius: {radius}px</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Rayon: {radius}px</label>
                 <input
                   type="range"
                   min="30"
@@ -291,7 +297,7 @@ export const GeometryExplorer: React.FC = () => {
             {(shapeType === 'rectangle' || shapeType === 'triangle') && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Width: {width}px</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Largeur: {width}px</label>
                   <input
                     type="range"
                     min="50"
@@ -302,7 +308,7 @@ export const GeometryExplorer: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Height: {height}px</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Hauteur: {height}px</label>
                   <input
                     type="range"
                     min="50"
@@ -318,7 +324,7 @@ export const GeometryExplorer: React.FC = () => {
             {shapeType === 'polygon' && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Radius: {radius}px</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Rayon: {radius}px</label>
                   <input
                     type="range"
                     min="50"

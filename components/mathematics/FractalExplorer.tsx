@@ -18,7 +18,7 @@ export const FractalExplorer: React.FC = () => {
 
     const ratio = iteration / maxIterations;
 
-    switch(colorScheme) {
+    switch (colorScheme) {
       case 'rainbow':
         return [
           Math.floor(Math.sin(ratio * Math.PI * 2) * 127 + 128),
@@ -214,7 +214,7 @@ export const FractalExplorer: React.FC = () => {
     setIsGenerating(true);
 
     setTimeout(() => {
-      switch(fractalType) {
+      switch (fractalType) {
         case 'mandelbrot':
           generateMandelbrot(ctx, canvas.width, canvas.height);
           break;
@@ -238,32 +238,34 @@ export const FractalExplorer: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Fractal Geometry</h2>
-      <p>Fractals are infinitely complex patterns that are self-similar across different scales.</p>
+      <h2>Géométrie Fractale</h2>
+      <p>Les fractales sont des motifs infiniment complexes qui présentent une auto-similarité à différentes échelles.</p>
 
-      <h3>Types of Fractals</h3>
+      <h3>Types de Fractales</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Mandelbrot Set:</strong> Points c where z(n+1) = z(n)² + c remains bounded</li>
-        <li><strong>Julia Set:</strong> Similar to Mandelbrot but with a fixed complex constant</li>
-        <li><strong>Sierpinski Triangle:</strong> Recursive geometric fractal formed by subdividing triangles</li>
-        <li><strong>Koch Snowflake:</strong> Curve with infinite perimeter enclosing finite area</li>
+        <li><strong>Ensemble de Mandelbrot :</strong> Points c où z(n+1) = z(n)² + c reste borné</li>
+        <li><strong>Ensemble de Julia :</strong> Similaire à Mandelbrot mais avec une constante complexe fixe</li>
+        <li><strong>Triangle de Sierpiński :</strong> Fractale géométrique récursive formée par subdivision de triangles</li>
+        <li><strong>Flocon de Koch :</strong> Courbe de périmètre infini enfermant une aire finie</li>
       </ul>
 
-      <h3>Fractal Properties</h3>
-      <p><strong>Self-similarity:</strong> The pattern repeats at every scale</p>
-      <p><strong>Infinite detail:</strong> Zooming reveals more complexity</p>
-      <p><strong>Fractional dimension:</strong> Between integer dimensions (e.g., 1.26 for Sierpinski)</p>
+      <h3>Propriétés des Fractales</h3>
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Auto-similarité :</strong> Le motif se répète à chaque échelle</li>
+        <li><strong>Détail infini :</strong> Le zoom révèle toujours plus de complexité</li>
+        <li><strong>Dimension fractionnaire :</strong> Entre les dimensions entières (ex: 1.26 pour Sierpiński)</li>
+      </ul>
 
       <div className="my-4 p-4 bg-purple-50 border-l-4 border-purple-500 text-purple-900 rounded">
-        <strong>Amazing Fact:</strong> Fractals appear naturally in coastlines, mountains, trees, and clouds!
+        <strong>Fait étonnant :</strong> Les fractales apparaissent naturellement dans les côtes, montagnes, arbres et nuages !
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Fractal Explorer"
-      description="Discover the infinite beauty of mathematical fractals."
+      title="Explorateur de Fractales"
+      description="Découvrez la beauté infinie des fractales mathématiques."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -275,7 +277,7 @@ export const FractalExplorer: React.FC = () => {
                 <div className="bg-white px-4 py-2 rounded-lg shadow-lg">
                   <div className="flex items-center gap-2">
                     <div className="w-4 h-4 border-2 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
-                    <span className="text-sm font-medium text-slate-700">Generating...</span>
+                    <span className="text-sm font-medium text-slate-700">Génération en cours...</span>
                   </div>
                 </div>
               </div>
@@ -286,24 +288,28 @@ export const FractalExplorer: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Fractal Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Fractale</label>
               <div className="grid grid-cols-2 gap-2">
-                {(['mandelbrot', 'julia', 'sierpinski', 'koch'] as const).map(type => (
+                {([
+                  { id: 'mandelbrot' as const, label: 'Mandelbrot' },
+                  { id: 'julia' as const, label: 'Julia' },
+                  { id: 'sierpinski' as const, label: 'Sierpiński' },
+                  { id: 'koch' as const, label: 'Koch' }
+                ]).map(type => (
                   <button
-                    key={type}
+                    key={type.id}
                     onClick={() => {
-                      setFractalType(type);
+                      setFractalType(type.id);
                       setZoom(1);
                       setOffsetX(0);
                       setOffsetY(0);
                     }}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      fractalType === type
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${fractalType === type.id
                         ? 'bg-purple-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type.label}
                   </button>
                 ))}
               </div>
@@ -312,7 +318,7 @@ export const FractalExplorer: React.FC = () => {
             {(fractalType === 'mandelbrot' || fractalType === 'julia') && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Iterations: {iterations}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Itérations : {iterations}</label>
                   <input
                     type="range"
                     min="10"
@@ -325,7 +331,7 @@ export const FractalExplorer: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Zoom: {zoom.toFixed(1)}x</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Zoom : {zoom.toFixed(1)}×</label>
                   <input
                     type="range"
                     min="0.1"
@@ -338,19 +344,23 @@ export const FractalExplorer: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Color Scheme</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-2">Palette de Couleurs</label>
                   <div className="grid grid-cols-2 gap-2">
-                    {(['rainbow', 'fire', 'ocean', 'monochrome'] as const).map(scheme => (
+                    {([
+                      { id: 'rainbow' as const, label: 'Arc-en-ciel' },
+                      { id: 'fire' as const, label: 'Feu' },
+                      { id: 'ocean' as const, label: 'Océan' },
+                      { id: 'monochrome' as const, label: 'Monochrome' }
+                    ]).map(scheme => (
                       <button
-                        key={scheme}
-                        onClick={() => setColorScheme(scheme)}
-                        className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                          colorScheme === scheme
+                        key={scheme.id}
+                        onClick={() => setColorScheme(scheme.id)}
+                        className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${colorScheme === scheme.id
                             ? 'bg-indigo-600 text-white shadow-md'
                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
+                          }`}
                       >
-                        {scheme.charAt(0).toUpperCase() + scheme.slice(1)}
+                        {scheme.label}
                       </button>
                     ))}
                   </div>
@@ -360,7 +370,7 @@ export const FractalExplorer: React.FC = () => {
 
             {(fractalType === 'sierpinski' || fractalType === 'koch') && (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Recursion Depth: {iterations}</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Profondeur de récursion : {iterations}</label>
                 <input
                   type="range"
                   min="10"
@@ -370,7 +380,7 @@ export const FractalExplorer: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setIterations(parseInt(e.target.value))}
                   className="w-full h-2 bg-purple-100 rounded-lg appearance-none cursor-pointer accent-purple-600"
                 />
-                <p className="text-xs text-slate-500 mt-1">Higher values = more detail</p>
+                <p className="text-xs text-slate-500 mt-1">Valeurs élevées = plus de détails</p>
               </div>
             )}
 
@@ -383,26 +393,26 @@ export const FractalExplorer: React.FC = () => {
               }}
               className="w-full bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-semibold hover:bg-slate-200 transition-all"
             >
-              Reset View
+              Réinitialiser la Vue
             </button>
           </div>
 
           <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
-            <h4 className="text-sm font-bold text-slate-800 mb-2">Fractal Info</h4>
+            <h4 className="text-sm font-bold text-slate-800 mb-2">Infos Fractale</h4>
             <div className="space-y-1 text-xs text-slate-600">
-              <p><strong>Type:</strong> {fractalType.charAt(0).toUpperCase() + fractalType.slice(1)}</p>
-              <p><strong>Complexity:</strong> {iterations} {(fractalType === 'mandelbrot' || fractalType === 'julia') ? 'iterations' : 'depth'}</p>
-              <p><strong>Zoom Level:</strong> {zoom.toFixed(2)}x</p>
+              <p><strong>Type :</strong> {fractalType === 'mandelbrot' ? 'Mandelbrot' : fractalType === 'julia' ? 'Julia' : fractalType === 'sierpinski' ? 'Sierpiński' : 'Koch'}</p>
+              <p><strong>Complexité :</strong> {iterations} {(fractalType === 'mandelbrot' || fractalType === 'julia') ? 'itérations' : 'profondeur'}</p>
+              <p><strong>Niveau de Zoom :</strong> {zoom.toFixed(2)}×</p>
               {(fractalType === 'mandelbrot' || fractalType === 'julia') && (
-                <p><strong>Color:</strong> {colorScheme}</p>
+                <p><strong>Couleur :</strong> {colorScheme === 'rainbow' ? 'Arc-en-ciel' : colorScheme === 'fire' ? 'Feu' : colorScheme === 'ocean' ? 'Océan' : 'Monochrome'}</p>
               )}
             </div>
           </div>
         </div>
 
         <AIChat
-          topic="Fractal Geometry"
-          context="Exploring mathematical fractals and self-similar patterns."
+          topic="Géométrie Fractale"
+          context="Exploration des fractales mathématiques et motifs auto-similaires."
           getParams={() => ({
             fractalType,
             iterations,

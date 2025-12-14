@@ -318,33 +318,35 @@ export const ParametricCurves: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Parametric Curves</h2>
-      <p>Parametric equations express x and y coordinates as functions of a parameter t, allowing complex curves to be described elegantly.</p>
+      <h2>Courbes Paramétriques</h2>
+      <p>Les équations paramétriques expriment les coordonnées x et y en fonction d'un paramètre t, permettant de décrire élégamment des courbes complexes.</p>
 
-      <h3>Common Parametric Curves</h3>
+      <h3>Courbes Paramétriques Courantes</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Circle:</strong> x = r·cos(t), y = r·sin(t)</li>
-        <li><strong>Ellipse:</strong> x = a·cos(t), y = b·sin(t)</li>
-        <li><strong>Lissajous:</strong> x = A·sin(at + δ), y = B·sin(bt) - complex harmonic motion</li>
-        <li><strong>Rose Curve:</strong> r = a·cos(kθ) - creates petal patterns</li>
-        <li><strong>Cycloid:</strong> Path traced by a point on a rolling circle</li>
+        <li><strong>Cercle :</strong> x = r·cos(t), y = r·sin(t)</li>
+        <li><strong>Ellipse :</strong> x = a·cos(t), y = b·sin(t)</li>
+        <li><strong>Lissajous :</strong> x = A·sin(at + δ), y = B·sin(bt) - mouvement harmonique complexe</li>
+        <li><strong>Courbe de Rose :</strong> r = a·cos(kθ) - crée des motifs de pétales</li>
+        <li><strong>Cycloïde :</strong> Trajectoire tracée par un point sur un cercle qui roule</li>
       </ul>
 
-      <h3>Key Concepts</h3>
-      <p><strong>Parameter (t):</strong> Independent variable, often representing time</p>
-      <p><strong>Tangent Vector:</strong> (dx/dt, dy/dt) shows direction of motion</p>
-      <p><strong>Curve Length:</strong> ∫√[(dx/dt)² + (dy/dt)²] dt</p>
+      <h3>Concepts Clés</h3>
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Paramètre (t) :</strong> Variable indépendante, représentant souvent le temps</li>
+        <li><strong>Vecteur Tangent :</strong> (dx/dt, dy/dt) indique la direction du mouvement</li>
+        <li><strong>Longueur de Courbe :</strong> ∫√[(dx/dt)² + (dy/dt)²] dt</li>
+      </ul>
 
       <div className="my-4 p-4 bg-purple-50 border-l-4 border-purple-500 text-purple-900 rounded">
-        <strong>Advantage:</strong> Parametric equations can describe curves that fail the vertical line test!
+        <strong>Avantage :</strong> Les équations paramétriques peuvent décrire des courbes qui ne passent pas le test de la ligne verticale !
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Parametric Curves"
-      description="Explore beautiful curves defined by parametric equations."
+      title="Courbes Paramétriques"
+      description="Explorez de belles courbes définies par des équations paramétriques."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -362,7 +364,7 @@ export const ParametricCurves: React.FC = () => {
           </div>
 
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
-            <h3 className="font-bold text-slate-800 mb-4">Component Functions</h3>
+            <h3 className="font-bold text-slate-800 mb-4">Fonctions Composantes</h3>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={getComponentData()}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -379,27 +381,27 @@ export const ParametricCurves: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Curve Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Courbe</label>
               <select
                 value={curveType}
                 onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setCurveType(e.target.value as CurvePreset)}
                 className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500"
               >
-                <option value="circle">Circle</option>
+                <option value="circle">Cercle</option>
                 <option value="ellipse">Ellipse</option>
-                <option value="lissajous">Lissajous Curve</option>
-                <option value="rose">Rose Curve</option>
-                <option value="spiral">Spiral</option>
-                <option value="cycloid">Cycloid</option>
-                <option value="butterfly">Butterfly Curve</option>
-                <option value="custom">Custom</option>
+                <option value="lissajous">Courbe de Lissajous</option>
+                <option value="rose">Courbe de Rose</option>
+                <option value="spiral">Spirale</option>
+                <option value="cycloid">Cycloïde</option>
+                <option value="butterfly">Courbe Papillon</option>
+                <option value="custom">Personnalisée</option>
               </select>
             </div>
 
             {curveType !== 'custom' && curveType !== 'circle' && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Parameter a: {a}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Paramètre a : {a}</label>
                   <input
                     type="range"
                     min="1"
@@ -412,7 +414,7 @@ export const ParametricCurves: React.FC = () => {
                 </div>
                 {(curveType === 'lissajous' || curveType === 'rose' || curveType === 'spiral' || curveType === 'ellipse' || curveType === 'butterfly') && (
                   <div>
-                    <label className="text-sm font-medium text-slate-700 mb-1 block">Parameter b: {b}</label>
+                    <label className="text-sm font-medium text-slate-700 mb-1 block">Paramètre b : {b}</label>
                     <input
                       type="range"
                       min="1"
@@ -427,7 +429,7 @@ export const ParametricCurves: React.FC = () => {
                 {curveType === 'lissajous' && (
                   <>
                     <div>
-                      <label className="text-sm font-medium text-slate-700 mb-1 block">Phase (c): {c.toFixed(1)}</label>
+                      <label className="text-sm font-medium text-slate-700 mb-1 block">Phase (c) : {c.toFixed(1)}</label>
                       <input
                         type="range"
                         min="0"
@@ -439,7 +441,7 @@ export const ParametricCurves: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-slate-700 mb-1 block">Amplitude (d): {d}</label>
+                      <label className="text-sm font-medium text-slate-700 mb-1 block">Amplitude (d) : {d}</label>
                       <input
                         type="range"
                         min="1"
@@ -457,7 +459,7 @@ export const ParametricCurves: React.FC = () => {
 
             {curveType === 'circle' && (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Radius: {c}</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Rayon : {c}</label>
                 <input
                   type="range"
                   min="1"
@@ -473,7 +475,7 @@ export const ParametricCurves: React.FC = () => {
             {curveType === 'custom' && (
               <div className="space-y-2">
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">x(t) - use t, sin, cos, etc:</label>
+                  <label className="text-xs text-slate-600 mb-1 block">x(t) - utiliser t, sin, cos, etc :</label>
                   <input
                     type="text"
                     value={customX}
@@ -482,7 +484,7 @@ export const ParametricCurves: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">y(t) - use t, sin, cos, etc:</label>
+                  <label className="text-xs text-slate-600 mb-1 block">y(t) - utiliser t, sin, cos, etc :</label>
                   <input
                     type="text"
                     value={customY}
@@ -494,7 +496,7 @@ export const ParametricCurves: React.FC = () => {
             )}
 
             <div>
-              <label className="text-sm font-medium text-slate-700 mb-1 block">t max: {tMax.toFixed(2)}</label>
+              <label className="text-sm font-medium text-slate-700 mb-1 block">t max : {tMax.toFixed(2)}</label>
               <input
                 type="range"
                 min={Math.PI}
@@ -514,7 +516,7 @@ export const ParametricCurves: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowDirection(e.target.checked)}
                   className="w-4 h-4 accent-purple-600"
                 />
-                <span className="text-sm text-slate-700">Show Direction Arrows</span>
+                <span className="text-sm text-slate-700">Afficher les Flèches de Direction</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -523,7 +525,7 @@ export const ParametricCurves: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setColorGradient(e.target.checked)}
                   className="w-4 h-4 accent-pink-600"
                 />
-                <span className="text-sm text-slate-700">Color Gradient</span>
+                <span className="text-sm text-slate-700">Dégradé de Couleur</span>
               </label>
             </div>
 
@@ -535,14 +537,14 @@ export const ParametricCurves: React.FC = () => {
               disabled={animate}
               className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-md disabled:opacity-50"
             >
-              {animate ? 'Drawing...' : 'Animate Curve'}
+              {animate ? 'Dessin en cours...' : 'Animer la Courbe'}
             </button>
           </div>
         </div>
 
         <AIChat
-          topic="Parametric Curves"
-          context="Exploring beautiful curves defined by parametric equations."
+          topic="Courbes Paramétriques"
+          context="Exploration de belles courbes définies par des équations paramétriques."
           getParams={() => ({
             curveType,
             equation: getEquationString(),

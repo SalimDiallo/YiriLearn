@@ -73,9 +73,9 @@ export const MatrixTransformations: React.FC = () => {
     // Interpolate between identity and target matrix for smooth animation
     const m = [
       [identity[0][0] + (matrix[0][0] - identity[0][0]) * progress,
-       identity[0][1] + (matrix[0][1] - identity[0][1]) * progress],
+      identity[0][1] + (matrix[0][1] - identity[0][1]) * progress],
       [identity[1][0] + (matrix[1][0] - identity[1][0]) * progress,
-       identity[1][1] + (matrix[1][1] - identity[1][1]) * progress]
+      identity[1][1] + (matrix[1][1] - identity[1][1]) * progress]
     ];
 
     return {
@@ -239,37 +239,39 @@ export const MatrixTransformations: React.FC = () => {
 
   const TheoryContent = (
     <div>
-      <h2>Linear Transformations & Matrices</h2>
-      <p>Matrices represent linear transformations in 2D space. A 2×2 matrix transforms a vector (x, y) as follows:</p>
+      <h2>Transformations Linéaires & Matrices</h2>
+      <p>Les matrices représentent des transformations linéaires dans l'espace 2D. Une matrice 2×2 transforme un vecteur (x, y) ainsi :</p>
 
       <div className="bg-slate-100 p-4 rounded-lg my-4 font-mono text-center">
-        [a  b] [x]   [ax + by]<br/>
+        [a  b] [x]   [ax + by]<br />
         [c  d] [y] = [cx + dy]
       </div>
 
-      <h3>Common Transformations</h3>
+      <h3>Transformations Courantes</h3>
       <ul className="list-disc pl-5 space-y-2">
-        <li><strong>Rotation (θ):</strong> [cos θ, -sin θ; sin θ, cos θ]</li>
-        <li><strong>Scaling (sx, sy):</strong> [sx, 0; 0, sy]</li>
-        <li><strong>Shear:</strong> [1, shx; shy, 1]</li>
-        <li><strong>Reflection (x-axis):</strong> [1, 0; 0, -1]</li>
+        <li><strong>Rotation (θ) :</strong> [cos θ, -sin θ; sin θ, cos θ]</li>
+        <li><strong>Mise à l'échelle (sx, sy) :</strong> [sx, 0; 0, sy]</li>
+        <li><strong>Cisaillement :</strong> [1, shx; shy, 1]</li>
+        <li><strong>Réflexion (axe x) :</strong> [1, 0; 0, -1]</li>
       </ul>
 
-      <h3>Matrix Properties</h3>
-      <p><strong>Determinant:</strong> ad - bc (measures area scaling factor)</p>
-      <p><strong>Inverse:</strong> If det ≠ 0, transformation is reversible</p>
-      <p><strong>Eigenvalues/Eigenvectors:</strong> Special directions that only scale, don't rotate</p>
+      <h3>Propriétés des Matrices</h3>
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>Déterminant :</strong> ad - bc (facteur d'échelle de l'aire)</li>
+        <li><strong>Inverse :</strong> Si det ≠ 0, la transformation est réversible</li>
+        <li><strong>Valeurs/Vecteurs propres :</strong> Directions spéciales qui ne font que changer d'échelle, sans rotation</li>
+      </ul>
 
       <div className="my-4 p-4 bg-purple-50 border-l-4 border-purple-500 text-purple-900 rounded">
-        <strong>Insight:</strong> All linear transformations preserve lines and the origin!
+        <strong>À retenir :</strong> Toutes les transformations linéaires préservent les droites et l'origine !
       </div>
     </div>
   );
 
   return (
     <SimulationLayout
-      title="Matrix Transformations"
-      description="Visualize how matrices transform 2D shapes through linear algebra."
+      title="Transformations Matricielles"
+      description="Visualisez comment les matrices transforment les formes 2D grâce à l'algèbre linéaire."
       theoryContent={TheoryContent}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full p-4">
@@ -280,24 +282,26 @@ export const MatrixTransformations: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-4 border border-blue-200">
-              <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-2">Determinant</div>
+              <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-2">Déterminant</div>
               <div className="text-2xl font-bold text-slate-800 font-mono">
                 {(() => {
                   const m = getTransformationMatrix();
                   return (m[0][0] * m[1][1] - m[0][1] * m[1][0]).toFixed(3);
                 })()}
               </div>
-              <div className="text-xs text-slate-600 mt-1">Area scale factor</div>
+              <div className="text-xs text-slate-600 mt-1">Facteur d'échelle d'aire</div>
             </div>
 
             <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
               <div className="text-xs font-semibold text-purple-600 uppercase tracking-wider mb-2">Transformation</div>
-              <div className="text-xl font-bold text-slate-800 capitalize">{transformType}</div>
+              <div className="text-xl font-bold text-slate-800 capitalize">
+                {transformType === 'rotation' ? 'Rotation' : transformType === 'scaling' ? 'Échelle' : transformType === 'shear' ? 'Cisaillement' : transformType === 'reflection' ? 'Réflexion' : 'Personnalisée'}
+              </div>
               <div className="text-xs text-slate-600 mt-1">
-                {transformType === 'rotation' && `${angle}° angle`}
+                {transformType === 'rotation' && `Angle de ${angle}°`}
                 {transformType === 'scaling' && `${scaleX.toFixed(1)}× ${scaleY.toFixed(1)}×`}
-                {transformType === 'shear' && `Shear: ${shearX.toFixed(1)}`}
-                {transformType === 'reflection' && `Axis: ${reflectionAxis}`}
+                {transformType === 'shear' && `Cisaillement : ${shearX.toFixed(1)}`}
+                {transformType === 'reflection' && `Axe : ${reflectionAxis === 'x' ? 'X' : reflectionAxis === 'y' ? 'Y' : reflectionAxis === 'origin' ? 'Origine' : 'y=x'}`}
               </div>
             </div>
           </div>
@@ -306,19 +310,24 @@ export const MatrixTransformations: React.FC = () => {
         <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Transformation Type</label>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Type de Transformation</label>
               <div className="grid grid-cols-2 gap-2">
-                {(['rotation', 'scaling', 'shear', 'reflection', 'custom'] as const).map(type => (
+                {([
+                  { id: 'rotation' as const, label: 'Rotation' },
+                  { id: 'scaling' as const, label: 'Échelle' },
+                  { id: 'shear' as const, label: 'Cisaillement' },
+                  { id: 'reflection' as const, label: 'Réflexion' },
+                  { id: 'custom' as const, label: 'Personnalisée' }
+                ]).map(type => (
                   <button
-                    key={type}
-                    onClick={() => setTransformType(type)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                      transformType === type
+                    key={type.id}
+                    onClick={() => setTransformType(type.id)}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${transformType === type.id
                         ? 'bg-purple-600 text-white shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
+                      }`}
                   >
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {type.label}
                   </button>
                 ))}
               </div>
@@ -326,7 +335,7 @@ export const MatrixTransformations: React.FC = () => {
 
             {transformType === 'rotation' && (
               <div>
-                <label className="text-sm font-medium text-slate-700 mb-1 block">Angle: {angle}°</label>
+                <label className="text-sm font-medium text-slate-700 mb-1 block">Angle : {angle}°</label>
                 <input
                   type="range"
                   min="-180"
@@ -341,7 +350,7 @@ export const MatrixTransformations: React.FC = () => {
             {transformType === 'scaling' && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Scale X: {scaleX.toFixed(1)}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Échelle X : {scaleX.toFixed(1)}</label>
                   <input
                     type="range"
                     min="0.1"
@@ -353,7 +362,7 @@ export const MatrixTransformations: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Scale Y: {scaleY.toFixed(1)}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Échelle Y : {scaleY.toFixed(1)}</label>
                   <input
                     type="range"
                     min="0.1"
@@ -370,7 +379,7 @@ export const MatrixTransformations: React.FC = () => {
             {transformType === 'shear' && (
               <>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Shear X: {shearX.toFixed(1)}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Cisaillement X : {shearX.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-2"
@@ -382,7 +391,7 @@ export const MatrixTransformations: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-slate-700 mb-1 block">Shear Y: {shearY.toFixed(1)}</label>
+                  <label className="text-sm font-medium text-slate-700 mb-1 block">Cisaillement Y : {shearY.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-2"
@@ -398,19 +407,23 @@ export const MatrixTransformations: React.FC = () => {
 
             {transformType === 'reflection' && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Reflection Axis</label>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Axe de Réflexion</label>
                 <div className="grid grid-cols-2 gap-2">
-                  {(['x', 'y', 'origin', 'y=x'] as const).map(axis => (
+                  {([
+                    { id: 'x' as const, label: 'Axe X' },
+                    { id: 'y' as const, label: 'Axe Y' },
+                    { id: 'origin' as const, label: 'Origine' },
+                    { id: 'y=x' as const, label: 'y=x' }
+                  ]).map(axis => (
                     <button
-                      key={axis}
-                      onClick={() => setReflectionAxis(axis)}
-                      className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
-                        reflectionAxis === axis
+                      key={axis.id}
+                      onClick={() => setReflectionAxis(axis.id)}
+                      className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${reflectionAxis === axis.id
                           ? 'bg-indigo-600 text-white shadow-md'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
+                        }`}
                     >
-                      {axis === 'origin' ? 'Origin' : axis === 'y=x' ? 'y=x' : `${axis.toUpperCase()}-axis`}
+                      {axis.label}
                     </button>
                   ))}
                 </div>
@@ -420,7 +433,7 @@ export const MatrixTransformations: React.FC = () => {
             {transformType === 'custom' && (
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">a: {customMatrix.a.toFixed(1)}</label>
+                  <label className="text-xs text-slate-600 mb-1 block">a : {customMatrix.a.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-3"
@@ -433,7 +446,7 @@ export const MatrixTransformations: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">b: {customMatrix.b.toFixed(1)}</label>
+                  <label className="text-xs text-slate-600 mb-1 block">b : {customMatrix.b.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-3"
@@ -446,7 +459,7 @@ export const MatrixTransformations: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">c: {customMatrix.c.toFixed(1)}</label>
+                  <label className="text-xs text-slate-600 mb-1 block">c : {customMatrix.c.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-3"
@@ -459,7 +472,7 @@ export const MatrixTransformations: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-600 mb-1 block">d: {customMatrix.d.toFixed(1)}</label>
+                  <label className="text-xs text-slate-600 mb-1 block">d : {customMatrix.d.toFixed(1)}</label>
                   <input
                     type="range"
                     min="-3"
@@ -482,7 +495,7 @@ export const MatrixTransformations: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowGrid(e.target.checked)}
                   className="w-4 h-4 accent-purple-600"
                 />
-                <span className="text-sm text-slate-700">Show Grid</span>
+                <span className="text-sm text-slate-700">Afficher la Grille</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -491,7 +504,7 @@ export const MatrixTransformations: React.FC = () => {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setShowOriginal(e.target.checked)}
                   className="w-4 h-4 accent-blue-600"
                 />
-                <span className="text-sm text-slate-700">Show Original Shape</span>
+                <span className="text-sm text-slate-700">Afficher la Forme Originale</span>
               </label>
             </div>
 
@@ -503,14 +516,14 @@ export const MatrixTransformations: React.FC = () => {
               disabled={animate}
               className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {animate ? 'Animating...' : 'Animate Transformation'}
+              {animate ? 'Animation en cours...' : 'Animer la Transformation'}
             </button>
           </div>
         </div>
 
         <AIChat
-          topic="Linear Algebra & Matrix Transformations"
-          context="Visualizing 2D linear transformations using matrices."
+          topic="Algèbre Linéaire & Transformations Matricielles"
+          context="Visualisation des transformations linéaires 2D à l'aide de matrices."
           getParams={() => ({
             transformType,
             matrix: getMatrixString(),
