@@ -1,5 +1,5 @@
-import React from 'react';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import React from "react";
+import { Play, Pause, RotateCcw } from "lucide-react";
 
 interface ControlPanelProps {
   title: string;
@@ -9,12 +9,12 @@ interface ControlPanelProps {
   setIsPlaying: (playing: boolean) => void;
 }
 
-export const ControlPanel: React.FC<ControlPanelProps> = ({ 
-  title, 
-  children, 
-  onReset, 
-  isPlaying, 
-  setIsPlaying 
+export const ControlPanel: React.FC<ControlPanelProps> = ({
+  title,
+  children,
+  onReset,
+  isPlaying,
+  setIsPlaying,
 }) => (
   <div className="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
     {/* Header */}
@@ -29,14 +29,19 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             className={`
               flex items-center justify-center w-9 h-9 rounded-xl
               transition-all duration-200 
-              ${isPlaying 
-                ? 'bg-slate-900 text-white hover:bg-slate-800' 
-                : 'bg-slate-900 text-white hover:bg-slate-800'
+              ${
+                isPlaying
+                  ? "bg-slate-900 text-white hover:bg-slate-800"
+                  : "bg-slate-900 text-white hover:bg-slate-800"
               }
             `}
-            aria-label={isPlaying ? 'Pause' : 'Démarrer'}
+            aria-label={isPlaying ? "Pause" : "Démarrer"}
           >
-            {isPlaying ? <Pause size={16} /> : <Play size={16} className="ml-0.5" />}
+            {isPlaying ? (
+              <Pause size={16} />
+            ) : (
+              <Play size={16} className="ml-0.5" />
+            )}
           </button>
           <button
             onClick={onReset}
@@ -48,11 +53,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         </div>
       </div>
     </div>
-    
+
     {/* Content */}
-    <div className="p-5 space-y-5">
-      {children}
-    </div>
+    <div className="p-5 space-y-5">{children}</div>
   </div>
 );
 
@@ -67,30 +70,30 @@ interface SliderProps {
   hint?: string;
 }
 
-export const Slider: React.FC<SliderProps> = ({ 
-  label, 
-  value, 
-  min, 
-  max, 
-  step, 
-  onChange, 
+export const Slider: React.FC<SliderProps> = ({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
   unit,
-  hint 
+  hint,
 }) => {
   const percentage = ((value - min) / (max - min)) * 100;
-  
+
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between">
-        <label className="text-sm font-medium text-slate-600">
-          {label}
-        </label>
+        <label className="text-sm font-medium text-slate-600">{label}</label>
         <span className="text-sm font-mono text-slate-900 tabular-nums">
-          {typeof value === 'number' ? value.toFixed(step && step < 1 ? 2 : 0) : value}
+          {typeof value === "number"
+            ? value.toFixed(step && step < 1 ? 2 : 0)
+            : value}
           <span className="text-slate-400 ml-0.5">{unit}</span>
         </span>
       </div>
-      
+
       <div className="relative">
         <input
           type="range"
@@ -122,14 +125,12 @@ export const Slider: React.FC<SliderProps> = ({
             [&::-moz-range-thumb]:shadow-md
           "
           style={{
-            background: `linear-gradient(to right, #1e293b ${percentage}%, #e2e8f0 ${percentage}%)`
+            background: `linear-gradient(to right, #1e293b ${percentage}%, #e2e8f0 ${percentage}%)`,
           }}
         />
       </div>
-      
-      {hint && (
-        <p className="text-xs text-slate-400">{hint}</p>
-      )}
+
+      {hint && <p className="text-xs text-slate-400">{hint}</p>}
     </div>
   );
 };
@@ -139,26 +140,30 @@ interface MetricProps {
   label: string;
   value: string | number;
   unit?: string;
-  accent?: 'default' | 'primary' | 'success' | 'warning';
+  accent?: "default" | "primary" | "success" | "warning";
 }
 
-export const Metric: React.FC<MetricProps> = ({ 
-  label, 
-  value, 
+export const Metric: React.FC<MetricProps> = ({
+  label,
+  value,
   unit,
-  accent = 'default' 
+  accent = "default",
 }) => {
   const accentColors = {
-    default: 'text-slate-900',
-    primary: 'text-blue-600',
-    success: 'text-emerald-600',
-    warning: 'text-amber-600'
+    default: "text-slate-900",
+    primary: "text-blue-600",
+    success: "text-emerald-600",
+    warning: "text-amber-600",
   };
 
   return (
     <div className="flex flex-col">
-      <span className="text-xs text-slate-400 uppercase tracking-wide">{label}</span>
-      <span className={`text-lg font-mono font-medium tabular-nums ${accentColors[accent]}`}>
+      <span className="text-xs text-slate-400 uppercase tracking-wide">
+        {label}
+      </span>
+      <span
+        className={`text-lg font-mono font-medium tabular-nums ${accentColors[accent]}`}
+      >
         {value}
         {unit && <span className="text-slate-400 text-sm ml-0.5">{unit}</span>}
       </span>
@@ -184,14 +189,14 @@ export const Toggle: React.FC<ToggleProps> = ({ label, checked, onChange }) => (
       onClick={() => onChange(!checked)}
       className={`
         relative w-10 h-5 rounded-full transition-colors duration-200
-        ${checked ? 'bg-slate-900' : 'bg-slate-200'}
+        ${checked ? "bg-slate-900" : "bg-slate-200"}
       `}
     >
       <span
         className={`
           absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-sm
           transition-transform duration-200
-          ${checked ? 'translate-x-5' : 'translate-x-0'}
+          ${checked ? "translate-x-5" : "translate-x-0"}
         `}
       />
     </button>
@@ -201,4 +206,13 @@ export const Toggle: React.FC<ToggleProps> = ({ label, checked, onChange }) => (
 // Divider subtil
 export const Divider: React.FC = () => (
   <div className="border-t border-slate-100 my-4" />
+);
+
+// Conteneur simple pour les contrôles
+interface ControlsProps {
+  children: React.ReactNode;
+}
+
+export const Controls: React.FC<ControlsProps> = ({ children }) => (
+  <div className="space-y-4">{children}</div>
 );

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Sparkles, MessageSquare, X, ChevronRight } from 'lucide-react';
-import { getExplanation } from '../services/geminiService';
+import React, { useState } from "react";
+import { Sparkles, MessageSquare, X, ChevronRight } from "lucide-react";
+import { getExplanation } from "../services/geminiService";
 
 interface AIChatProps {
   topic: string;
@@ -8,7 +8,11 @@ interface AIChatProps {
   getParams: () => Record<string, any>;
 }
 
-export const AIChat: React.FC<AIChatProps> = ({ topic, context, getParams }) => {
+export const AIChat: React.FC<AIChatProps> = ({
+  topic,
+  context,
+  getParams,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState<string | null>(null);
@@ -29,7 +33,7 @@ export const AIChat: React.FC<AIChatProps> = ({ topic, context, getParams }) => 
     return (
       <button
         onClick={handleAskAI}
-        className="fixed bottom-6 right-6 flex items-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 z-50 font-medium"
+        className="fixed bottom-6 right-6 flex items-center gap-2 `bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 z-50 font-medium"
       >
         <Sparkles size={20} className="animate-pulse" />
         Demander au Tuteur IA
@@ -39,7 +43,7 @@ export const AIChat: React.FC<AIChatProps> = ({ topic, context, getParams }) => 
 
   return (
     <div className="fixed bottom-6 right-6 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden flex flex-col animate-in slide-in-from-bottom-4 duration-300">
-      <div className="bg-gradient-to-r from-violet-600 to-indigo-600 p-4 flex justify-between items-center text-white">
+      <div className="`bg-gradient-to-r from-violet-600 to-indigo-600 p-4 flex justify-between items-center text-white">
         <div className="flex items-center gap-2">
           <Sparkles size={18} />
           <h3 className="font-semibold">Tuteur Scientifique IA</h3>
@@ -52,11 +56,13 @@ export const AIChat: React.FC<AIChatProps> = ({ topic, context, getParams }) => 
         </button>
       </div>
 
-      <div className="p-5 max-h-[400px] overflow-y-auto bg-slate-50 min-h-[150px]">
+      <div className="p-5 `max-h-[400px] overflow-y-auto bg-slate-50 `min-h-[150px]">
         {loading ? (
           <div className="flex flex-col items-center justify-center space-y-3 py-4">
             <div className="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
-            <p className="text-sm text-slate-500 animate-pulse">Analyse des données de simulation...</p>
+            <p className="text-sm text-slate-500 animate-pulse">
+              Analyse des données de simulation...
+            </p>
           </div>
         ) : (
           <div className="prose prose-sm prose-slate">

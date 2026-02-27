@@ -1,108 +1,148 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { AIChat } from '../AIChat';
-import { SimulationLayout } from '../shared/SimulationLayout';
+import React, { useState, useEffect, useRef } from "react";
+import { AIChat } from "../AIChat";
+import { SimulationLayout } from "../shared/SimulationLayout";
 
 export const IdealGas: React.FC = () => {
   const [temperature, setTemperature] = useState(300);
+  const [volume, setVolume] = useState(80);
   const [pressure, setPressure] = useState(1);
-  const [volume, setVolume] = useState(100);
   const [particles, setParticles] = useState<any[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Initialize particles
+  // Initialisation des particules
   useEffect(() => {
-    const initialParticles = Array.from({ length: 30 }).map((_, i) => ({
+    const initialParticles = Array.from({ length: 25 }).map((_, i) => ({
       id: i,
-      x: Math.random() * 80 + 10,
-      y: Math.random() * 80 + 10,
-      vx: (Math.random() - 0.5) * (temperature / 100),
-      vy: (Math.random() - 0.5) * (temperature / 100),
-      color: `hsl(${Math.random() * 60 + 200}, 70%, 60%)`
+      x: Math.random() * (volume - 5) + 2,
+      y: Math.random() * 90 + 5,
+      // Direction aléatoire, la magnitude sera gérée par la température
+      angle: Math.random() * Math.PI * 2,
     }));
     setParticles(initialParticles);
   }, []);
 
+  // Boucle d'animation
   useEffect(() => {
     let animationFrameId: number;
+
     const update = () => {
-      setParticles(prev => prev.map(p => {
-        let { x, y, vx, vy } = p;
-        const speedMultiplier = Math.sqrt(temperature / 300);
-        x += vx * speedMultiplier;
-        y += vy * speedMultiplier;
+      setParticles((prev) =>
+        prev.map((p) => {
+          let { x, y, angle } = p;
+          // Vitesse basée sur sqrt(T) pour être physiquement cohérent
+          const speed = Math.sqrt(temperature) * 0.05;
 
-        if (x <= 0 || x >= volume) vx *= -1;
-        if (y <= 0 || y >= 100) vy *= -1;
+          x += Math.cos(angle) * speed;
+          y += Math.sin(angle) * speed;
 
-        x = Math.max(0, Math.min(x, volume));
-        y = Math.max(0, Math.min(y, 100));
+          // Collisions avec rebonds
+          let newAngle = angle;
+          if (x <= 1) newAngle = Math.PI - angle;
+          if (x >= volume - 2) newAngle = Math.PI - angle;
+          if (y <= 2 || y >= 98) newAngle = -angle;
 
-        return { ...p, x, y, vx, vy };
-      }));
-      setPressure((temperature / (volume + 10)) * 0.5);
+          // Contrainte pour ne pas sortir si le volume change brutalement
+          x = Math.max(1, Math.min(x, volume - 2));
+          y = Math.max(2, Math.min(y, 98));
+
+          return { ...p, x, y, angle: newAngle };
+        }),
+      );
+
+      // Pression = T / V (simplifié)
+      setPressure((temperature / volume) * 0.25);
       animationFrameId = requestAnimationFrame(update);
     };
+
     animationFrameId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(animationFrameId);
   }, [temperature, volume]);
 
-  const TheoryContent = (
-    <div>
-      <h2>Loi des Gaz Parfaits</h2>
-      <p>La loi des gaz parfaits est l'équation d'état d'un gaz idéal hypothétique.</p>
+  // Gestion du glisser-déposer du piston
+  const handleMouseMove = (e: React.MouseEvent | MouseEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = e instanceof MouseEvent ? e.clientX : e.clientX;
+    const relativeX = ((x - rect.left) / rect.width) * 100;
+    setVolume(Math.max(15, Math.min(95, relativeX)));
+  };
 
-      <h3>Équation</h3>
-      <div className="bg-slate-100 p-4 rounded-lg my-4 font-mono text-center text-3xl font-bold text-slate-800">
-        PV = nRT
-      </div>
-      <p>Où :</p>
-      <ul className="list-disc pl-5 space-y-1">
-        <li><strong>P</strong> = Pression</li>
-        <li><strong>V</strong> = Volume</li>
-        <li><strong>n</strong> = Quantité de matière (moles)</li>
-        <li><strong>R</strong> = Constante des gaz parfaits</li>
-        <li><strong>T</strong> = Température absolue (Kelvin)</li>
-      </ul>
-
-      <h3>Relations Importantes</h3>
-      <ul className="list-disc pl-5 mt-4 space-y-2">
-        <li><strong>Loi de Boyle :</strong> Si T est constante, P est inversement proportionnelle à V (P ∝ 1/V).</li>
-        <li><strong>Loi de Charles :</strong> Si P est constante, V est directement proportionnel à T (V ∝ T).</li>
-        <li><strong>Loi de Gay-Lussac :</strong> Si V est constant, P est directement proportionnelle à T (P ∝ T).</li>
-      </ul>
-
-      <h3>Application</h3>
-      <p className="mt-4">Observez comment les particules se déplacent plus rapidement à température élevée, augmentant ainsi les collisions avec les parois et donc la pression.</p>
-    </div>
-  );
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", () => setIsDragging(false));
+    }
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [isDragging]);
 
   return (
     <SimulationLayout
       title="Loi des Gaz Parfaits"
-      description="Explorez la relation entre Pression, Volume et Température."
-      theoryContent={TheoryContent}
+      description="Poussez le piston manuellement pour ressentir la pression."
+      theoryContent={
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold">Loi d'état : $PV = nRT$</h2>
+          <p>
+            En <strong>poussant le piston</strong>, vous réduisez l'espace
+            disponible. Les particules frappent les parois plus souvent : la
+            pression monte.
+          </p>
+          <div className="bg-slate-100 p-4 rounded-lg font-mono text-center text-2xl font-bold text-slate-800">
+            P ∝ T / V
+          </div>
+        </div>
+      }
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-4">
         <div className="lg:col-span-2">
-          <div className="bg-slate-800 rounded-xl shadow-lg border border-slate-700 h-[400px] relative overflow-hidden flex items-center justify-start p-4">
+          {/* Conteneur principal */}
+          <div
+            ref={containerRef}
+            className="bg-slate-900 rounded-xl shadow-2xl border-4 border-slate-700 `h-[400px] relative overflow-hidden flex items-center"
+          >
+            {/* Le Piston Interactif */}
             <div
-              className="absolute top-0 bottom-0 bg-slate-600 border-l-4 border-slate-400 transition-all duration-300 ease-out z-10 shadow-xl"
-              style={{ left: `${volume}%`, width: '10px' }}
+              onMouseDown={() => setIsDragging(true)}
+              className={`absolute top-0 bottom-0 z-20 cursor-ew-resize flex items-center justify-center transition-shadow ${isDragging ? "bg-blue-500" : "bg-slate-500"}`}
+              style={{
+                left: `${volume}%`,
+                width: "20px",
+                boxShadow: isDragging
+                  ? "0 0 20px rgba(59, 130, 246, 0.5)"
+                  : "none",
+                // Petit tremblement si la pression est haute
+                transform: `translateX(${pressure > 1.5 ? (Math.random() - 0.5) * (pressure * 2) : 0}px)`,
+              }}
             >
-              <div className="absolute top-1/2 -left-3 transform -translate-y-1/2 -rotate-90 text-white font-mono text-xs">PISTON</div>
+              <div className="w-1 h-12 bg-slate-300 rounded-full opacity-50" />
+              <div className="absolute -top-8 bg-slate-800 text-white text-[10px] px-2 py-1 rounded border border-slate-600 font-bold whitespace-nowrap">
+                POUSSEZ ICI
+              </div>
             </div>
 
-            <div className="relative w-full h-full">
-              {particles.map(p => (
+            {/* Zone du Gaz */}
+            <div
+              className="relative h-full transition-all duration-75"
+              style={{
+                width: `${volume}%`,
+                backgroundColor: "rgba(30, 41, 59, 0.5)",
+              }}
+            >
+              {particles.map((p) => (
                 <div
                   key={p.id}
-                  className="absolute rounded-full shadow-sm"
+                  className="absolute rounded-full"
                   style={{
                     left: `${p.x}%`,
                     top: `${p.y}%`,
-                    width: '12px',
-                    height: '12px',
-                    backgroundColor: p.color,
-                    transform: 'translate(-50%, -50%)'
+                    width: "10px",
+                    height: "10px",
+                    backgroundColor: `hsl(${200 + temperature / 10}, 80%, 60%)`, // La couleur change avec T
+                    boxShadow: `0 0 ${temperature / 50}px currentColor`,
+                    transform: "translate(-50%, -50%)",
                   }}
                 />
               ))}
@@ -110,40 +150,60 @@ export const IdealGas: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-1 space-y-6">
+        {/* Contrôles */}
+        <div className="lg:col-span-1 space-y-4">
           <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-            <h3 className="font-bold text-slate-800 mb-4">Propriétés du gaz</h3>
+            <h3 className="font-bold text-slate-800 mb-6">
+              Paramètres Physiques
+            </h3>
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Température (T) : {temperature} K</label>
+                <div className="flex justify-between mb-2">
+                  <label className="text-sm font-bold text-slate-600">
+                    TEMPÉRATURE
+                  </label>
+                  <span className="font-mono font-bold text-red-500">
+                    {temperature} K
+                  </span>
+                </div>
                 <input
-                  type="range" min="50" max="600" value={temperature}
+                  type="range"
+                  min="100"
+                  max="600"
+                  value={temperature}
                   onChange={(e) => setTemperature(parseInt(e.target.value))}
-                  className="w-full h-2 bg-red-100 rounded-lg appearance-none cursor-pointer accent-red-500"
+                  className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-500"
                 />
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Volume (V) : {volume}%</label>
-                <input
-                  type="range" min="20" max="95" value={volume}
-                  onChange={(e) => setVolume(parseInt(e.target.value))}
-                  className="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-500"
-                />
+              <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 text-center">
+                <div className="text-xs text-slate-400 uppercase font-black mb-1">
+                  Pression Interne
+                </div>
+                <div className="text-5xl font-black text-slate-800 font-mono tracking-tighter">
+                  {pressure.toFixed(2)}
+                  <span className="text-xl ml-2 text-slate-400">atm</span>
+                </div>
               </div>
 
-              <div className="p-4 bg-slate-100 rounded-lg">
-                <div className="text-xs text-slate-500 uppercase tracking-wider font-semibold">Pression calculée</div>
-                <div className="text-3xl font-bold text-slate-800 font-mono">{pressure.toFixed(2)} <span className="text-lg text-slate-500">atm</span></div>
-              </div>
+              <p className="text-[11px] text-slate-400 italic">
+                Note : Vous pouvez aussi ajuster le volume en glissant le piston
+                bleu directement.
+              </p>
             </div>
           </div>
         </div>
+
         <AIChat
           topic="Loi des gaz parfaits"
-          context="Particules dans un conteneur avec volume et température ajustables."
-          getParams={() => ({ temperature, volume, estimatedPressure: pressure.toFixed(2), relationship: "PV = nRT" })}
+          context={`Volume: ${volume}%, Température: ${temperature}K, Pression: ${pressure.toFixed(2)}atm`}
+          getParams={() => ({
+            temperature,
+            volume,
+            pressure: pressure.toFixed(2),
+            relationship: "PV = nRT",
+          })}
         />
       </div>
     </SimulationLayout>
